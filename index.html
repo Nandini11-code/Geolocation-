@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Square Background Geolocation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    <div class="squares-background" id="bg"></div>
+
+ 
+    <div class="card">
+        <button onclick="getLocation()">Show My Location</button>
+
+        <div id="loc">
+            Your coordinates will appear here
+        </div>
+    </div>
+
+    <script>
+        const bg = document.getElementById("bg");
+        const loc = document.getElementById("loc");
+
+        function randomPos() {
+            return `${Math.random() * 200}px ${Math.random() * 200}px`;
+        }
+
+      
+        function animateBackground() {
+            bg.style.setProperty("--p1", randomPos());
+            bg.style.setProperty("--p2", randomPos());
+            bg.style.setProperty("--p3", randomPos());
+            bg.style.setProperty("--op", Math.random() * 0.4 + 0.6);
+        }
+
+        
+        function getLocation() {
+            if (!navigator.geolocation) {
+                loc.innerHTML = "Geolocation not supported";
+                return;
+            }
+
+            loc.innerHTML = "Fetching location...";
+
+            navigator.geolocation.getCurrentPosition(
+                position => {
+                    loc.innerHTML = `
+                        <span class="coord-box">Latitude: ${position.coords.latitude}</span>
+                        <span class="coord-box">Longitude: ${position.coords.longitude}</span>
+                    `;
+                    animateBackground();
+                },
+                () => {
+                    loc.innerHTML = "Location access denied";
+                }
+            );
+        }
+
+       
+        animateBackground();
+        setInterval(animateBackground, 5000);
+    </script>
+
+</body>
+</html>

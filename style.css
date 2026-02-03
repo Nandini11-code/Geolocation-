@@ -1,0 +1,84 @@
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background-color: snow;
+}
+
+/* ================== Animated Square Background ================== */
+.squares-background {
+    position: fixed;
+    inset: 0;
+
+    
+    background:
+        linear-gradient(90deg, khaki 25%, transparent 25%) ,
+        linear-gradient(90deg, skyblue 25%, transparent 25%),
+        linear-gradient(90deg, pink 25%, transparent 25%);
+
+    background-blend-mode: multiply;
+
+    
+    background-size: 110px 110px;
+
+    
+    background-position: var(--p1), var(--p2), var(--p3);
+
+    opacity: var(--op);
+    transition:
+        background-position 4s ease-in-out,
+        opacity 3s ease-in-out;
+
+    z-index: -1;
+}
+
+/* ================== Main Card ================== */
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 35px 50px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+    width: 300px;
+}
+
+/* ================== Button ================== */
+button {
+    padding: 14px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    background: #ff7f50;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background: #ff4500;
+    box-shadow: 0 0 15px #ff7f50;
+    transform: scale(1.1);
+}
+
+/* ================== Coordinates ================== */
+#loc {
+    margin-top: 25px;
+    font-size: 18px;
+    color: #333;
+    min-height: 50px;
+}
+
+.coord-box {
+    display: block;
+    margin: 5px 0;
+    padding: 5px;
+    border-bottom: 2px solid #eee;
+}
